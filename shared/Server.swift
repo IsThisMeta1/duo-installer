@@ -2,6 +2,18 @@ import Foundation
 import Network
 import Security
 
+/// Where an app's bytes come from, in order. `next` is called again only after it answered.
+protocol Feed: AnyObject { func next(_ done: @escaping (Result<Data, Error>) -> Void); func close() }
+final class FileFeed: Feed {
+    private let f: FileHandle; private var left: UInt64
+    init(_ u: URL, _ a: UInt64, _ b: UInt64) throws { f = try FileHandle(forReadingFrom: u); try f.seek(toOffset: a); left = b - a }
+    func next(_ done: @escaping (Result<Data, Error>) -> Void) {
+        guard let d = autoreleasepool(invoking: { try? f.read(upToCount: Int(min(left, 1 << 20))) }), !d.isEmpty else { return done(.failure(InstallError("The drive stopped responding."))) }
+        left -= UInt64(d.count); done(.success(d))
+    }
+    func close() { try? f.close() }
+}
+
 /// A tiny HTTPS server. On the phone it is reachable only from the phone and streams one IPA from the drive.
 /// On the Mac it only hands out the small info file (manifest) iOS wants from another machine.
 final class Server {
@@ -132,18 +144,20 @@ final class Server {
         let h = "HTTP/1.1 \(status)\r\nContent-Type: application/octet-stream\r\nAccept-Ranges: bytes\r\n\(extra)Content-Length: \(b - a)\r\n\r\n"
         guard !headOnly else { return send(c, Data(h.utf8)) { self.receive(c, rest) } }
         do {
-            let f = try FileHandle(forReadingFrom: ipa.url); try f.seek(toOffset: a)
+            let f = try ipa.open?(a, b) ?? FileFeed(ipa.url, a, b)
             send(c, Data(h.utf8)) { self.stream(c, f, at: a, end: b, total: total, rest: rest) }
         } catch { onError?("Can't read the IPA. Is the drive still plugged in?"); c.cancel() }
     }
-    private func stream(_ c: NWConnection, _ f: FileHandle, at: UInt64, end: UInt64, total: UInt64, rest: Data) {
-        guard at < end else { try? f.close(); return receive(c, rest) }
-        autoreleasepool {
-            guard let d = try? f.read(upToCount: Int(min(end - at, 1 << 20))), !d.isEmpty else {
-                try? f.close(); onError?("The drive stopped responding."); c.cancel(); return
+    private func stream(_ c: NWConnection, _ f: Feed, at: UInt64, end: UInt64, total: UInt64, rest: Data) {
+        guard at < end else { f.close(); return receive(c, rest) }
+        f.next { [weak self] r in
+            guard let self else { return f.close() }
+            guard case .success(let d) = r else {
+                if case .failure(let e) = r { Server.log("stopped at \(at): \(e.localizedDescription)"); self.onError?(e.localizedDescription) }
+                f.close(); return c.cancel()
             }
-            c.send(content: d, completion: .contentProcessed { [weak self] e in
-                guard let self, e == nil else { try? f.close(); return c.cancel() }
+            c.send(content: d, completion: .contentProcessed { e in
+                guard e == nil else { f.close(); return c.cancel() }
                 self.onProgress?(at + UInt64(d.count), total)
                 self.stream(c, f, at: at + UInt64(d.count), end: end, total: total, rest: rest)
             })

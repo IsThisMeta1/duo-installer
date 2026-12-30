@@ -26,6 +26,7 @@ import UniformTypeIdentifiers
         timer?.invalidate(); timer = Timer.scheduledTimer(withTimeInterval: 1.5, repeats: true) { [weak self] _ in Task { @MainActor in self?.tick() } }
     }
     func offer(_ o: Offer, _ done: @escaping @MainActor (Reply?) -> Void) { ask(Ask(cmd: "offer", offer: o), timeout: 40, done) }
+    func cloud(fresh: Bool, _ done: @escaping @MainActor (Reply?) -> Void) { ask(Ask(cmd: "cloud", id: fresh ? "fresh" : nil), timeout: 40, done) }
     func sleep() { timer?.invalidate(); browser?.cancel(); browser = nil; UIApplication.shared.isIdleTimerDisabled = false }
     private func readKey() {
         guard let d = try? Data(contentsOf: file), let p = try? JSONDecoder().decode(Pairing.self, from: d) else { return }
@@ -72,7 +73,38 @@ import UniformTypeIdentifiers
 }
 func size(_ n: UInt64) -> String { ByteCountFormatter.string(fromByteCount: Int64(clamping: n), countStyle: .file) }
 
+/// Which sections are on. Off only hides and pauses a section; its settings stay.
+enum Show {
+    static let drive = "showDrive", cloud = "showCloud", mac = "showMac"
+    static func on(_ k: String) -> Bool { UserDefaults.standard.object(forKey: k) as? Bool ?? true }
+}
+struct SectionSwitches: View {
+    @ObservedObject var d: Drive
+    @AppStorage(Show.drive) var drive = true
+    @AppStorage(Show.cloud) var cloud = true
+    @AppStorage(Show.mac) var mac = true
+    @Environment(\.dismiss) var dismiss
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section {
+                    Toggle(isOn: $drive) { Label("Drive in this phone", systemImage: "externaldrive") }
+                    Toggle(isOn: $cloud) { Label("Google Drive", systemImage: "cloud") }
+                    Toggle(isOn: $mac) { Label("Your Mac", systemImage: "laptopcomputer") }
+                } footer: { Text(d.active == nil ? "Off only hides a section. Your folder, sign-in and picked apps are kept." : "You can change this when the app that is being sent is done.") }
+                    .disabled(d.active != nil)
+            }
+            .navigationTitle("Sections").navigationBarTitleDisplayMode(.inline)
+            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
+        }.presentationDetents([.medium, .large])
+    }
+}
+
 struct Home: View {
+    @AppStorage(Show.drive) var showDrive = true
+    @AppStorage(Show.cloud) var showCloud = true
+    @AppStorage(Show.mac) var showMac = true
+    @State var switches = false
     @StateObject var m = Model()
     @State var chosen: Game?
     @StateObject var d = Drive()
@@ -88,15 +120,22 @@ struct Home: View {
                     LabeledContent("Free on this phone", value: size(m.free))
                 }
                 if let j = m.job { Section { JobView(j: j) } }
-                DriveSection(d: d, m: m, picking: $picking)
-                Section("From your Mac") {
+                if showDrive { DriveSection(d: d, m: m, picking: $picking) }
+                if showCloud { CloudSection(d: d, m: m) }
+                if showMac { Section("From your Mac") {
                     ForEach(m.games) { g in row(g) }
                     if m.loading && m.games.isEmpty { ProgressView() }
                     ForEach(m.notes, id: \.self) { Text($0).font(.footnote).foregroundStyle(.orange) }
-                }
+                } }
+                if !showDrive && !showCloud && !showMac { Section { Text("All sections are off. Turn one on with the button at the top.").foregroundStyle(.secondary) } }
             }
             .navigationTitle("Duo Installer")
-            .refreshable { m.load(); d.check(); d.scan() }
+            .toolbar { Button("Sections", systemImage: "switch.2") { switches = true } }
+            .sheet(isPresented: $switches) { SectionSwitches(d: d) }
+            .onChange(of: showDrive) { _, on in if on { d.scan() } }
+            .onChange(of: showCloud) { _, on in if on { d.scanCloud(m) } }
+            .refreshable { m.load(); d.check(); d.scan(); d.scanCloud(m) }
+            .onChange(of: m.connected, initial: true) { _, on in if on { d.scanCloud(m) } }
             .fileImporter(isPresented: $picking, allowedContentTypes: [.folder]) { if case .success(let u) = $0 { d.open(u) } }
             .alert("Duo Installer", isPresented: Binding(get: { m.message != nil }, set: { if !$0 { m.message = nil } })) { Button("OK") {} } message: { Text(m.message ?? "") }
             .alert(chosen.map { "\($0.name) \($0.version)" } ?? "", isPresented: Binding(get: { chosen != nil }, set: { if !$0 { chosen = nil } }), presenting: chosen) { g in

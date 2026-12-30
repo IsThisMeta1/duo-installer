@@ -17,7 +17,10 @@ struct Job: Codable, Equatable {
 struct Ask: Codable { var cmd: String; var id: String? = nil; var offer: Offer? = nil }
 /// A game on the drive in the phone, for which the Mac should serve the info file.
 struct Offer: Codable { var token: String, bundleID: String, version: String, name: String }
-struct Reply: Codable { var mac: String?; var games: [Game]?; var notes: [String]?; var job: Job?; var error: String?; var link: String? = nil; var web: String? = nil }
+struct Reply: Codable { var mac: String?; var games: [Game]?; var notes: [String]?; var job: Job?; var error: String?; var link: String? = nil; var web: String? = nil; var cloud: CloudPass? = nil }
+/// The apps picked in Google Drive and a pass for reading them that Google ends after about an hour.
+struct CloudFile: Codable, Hashable { var id: String, name: String, size: UInt64 }
+struct CloudPass: Codable { var token: String, files: [CloudFile] }
 struct Pairing: Codable { var key: Data; var mac: String }
 
 enum Wire {

@@ -13,12 +13,16 @@ struct IPA: Identifiable {
     let signed: Bool
     let expires: Date?
     let icon: Data?
+    var open: ((UInt64, UInt64) throws -> Feed)?      // set when the app isn't a file on this device
+    typealias Reader = (UInt64, Int) throws -> Data
     var id: URL { url }
     var expired: Bool { expires.map { $0 < Date() } ?? false }
 
     init(url: URL) throws {
         let f = try FileHandle(forReadingFrom: url); defer { try? f.close() }
-        let total = try f.seekToEnd()
+        try self.init(url: url, total: f.seekToEnd()) { at, n in try f.seek(toOffset: at); return try f.read(upToCount: n) ?? Data() }
+    }
+    init(url: URL, total: UInt64, _ f: Reader) throws {
         let entries = try IPA.directory(f, total)
         func isTop(_ n: String, _ tail: String) -> Bool {
             let p = n.split(separator: "/", omittingEmptySubsequences: false)
@@ -46,16 +50,16 @@ struct IPA: Identifiable {
         signed = matches && entries.contains { isTop($0.name, "_CodeSignature/CodeResources") }
     }
 
-    private static func bytes(_ f: FileHandle, _ at: UInt64, _ n: Int) throws -> [UInt8] {
-        try f.seek(toOffset: at)
-        guard let d = try f.read(upToCount: n), d.count == n else { throw InstallError("Damaged IPA") }
+    private static func bytes(_ f: Reader, _ at: UInt64, _ n: Int) throws -> [UInt8] {
+        let d = try f(at, n)
+        guard d.count == n else { throw InstallError("Damaged IPA") }
         return [UInt8](d)
     }
     private static func le(_ b: [UInt8], _ at: Int, _ n: Int) throws -> UInt64 {
         guard at >= 0, at + n <= b.count else { throw InstallError("Damaged IPA") }
         return (0..<n).reduce(0) { $0 | UInt64(b[at + $1]) << UInt64(8 * $1) }
     }
-    private static func directory(_ f: FileHandle, _ total: UInt64) throws -> [Entry] {
+    private static func directory(_ f: Reader, _ total: UInt64) throws -> [Entry] {
         let n = Int(min(total, 65_557)), tailAt = total - UInt64(n), tail = try bytes(f, tailAt, n)
         guard n >= 22, let e = stride(from: n - 22, through: 0, by: -1).first(where: { tail[$0] == 0x50 && tail[$0 + 1] == 0x4b && tail[$0 + 2] == 5 && tail[$0 + 3] == 6 })
         else { throw InstallError("Not a finished IPA") }
@@ -89,7 +93,7 @@ struct IPA: Identifiable {
         }
         return out
     }
-    private static func read(_ f: FileHandle, _ e: Entry) throws -> Data {
+    private static func read(_ f: Reader, _ e: Entry) throws -> Data {
         guard e.size < 16 << 20, e.packed < 16 << 20 else { throw InstallError("Damaged IPA") }
         let h = try bytes(f, e.offset, 30)
         let raw = try bytes(f, e.offset + 30 + le(h, 26, 2) + le(h, 28, 2), Int(e.packed))

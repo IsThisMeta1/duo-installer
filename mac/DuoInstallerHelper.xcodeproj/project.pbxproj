@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		0FF270EB29FE64977E9B8262 /* Google.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B73957AB690DF4D36964C5D /* Google.swift */; };
 		3AC086BF44D618C8D511510D /* Wire.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1354B26F84B85BC23046C573 /* Wire.swift */; };
 		518A2829D77202CBF20E2355 /* Helper.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB6894560F5A2E9DEE90F039 /* Helper.swift */; };
 		823F087C7AF0655C5A5373DC /* mac.p12 in Resources */ = {isa = PBXBuildFile; fileRef = 7BAB60AEE4DB25150B7CC241 /* mac.p12 */; };
@@ -23,6 +24,7 @@
 		07B49416CACFE22265D7EDD2 /* Server.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Server.swift; sourceTree = "<group>"; };
 		1354B26F84B85BC23046C573 /* Wire.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Wire.swift; sourceTree = "<group>"; };
 		257A5B9BDE9D3A4CA45D3F1A /* DuoInstallerHelper.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DuoInstallerHelper.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		2B73957AB690DF4D36964C5D /* Google.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Google.swift; sourceTree = "<group>"; };
 		3E200BA8801FE7CB37782F40 /* config.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = config.json; sourceTree = "<group>"; };
 		7BAB60AEE4DB25150B7CC241 /* mac.p12 */ = {isa = PBXFileReference; path = mac.p12; sourceTree = "<group>"; };
 		A353A377088F5CF5E6B3D0D8 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -44,6 +46,7 @@
 			isa = PBXGroup;
 			children = (
 				A353A377088F5CF5E6B3D0D8 /* Assets.xcassets */,
+				2B73957AB690DF4D36964C5D /* Google.swift */,
 				FB6894560F5A2E9DEE90F039 /* Helper.swift */,
 				0220DBEBEB1E1F0341FD6010 /* Progress.swift */,
 				79562A9F7012B80C72537627 /* local */,
@@ -144,6 +147,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				0FF270EB29FE64977E9B8262 /* Google.swift in Sources */,
 				518A2829D77202CBF20E2355 /* Helper.swift in Sources */,
 				A7D5B30028F3D5339F909484 /* IPA.swift in Sources */,
 				C799ABB6C462E07EC79409BA /* Progress.swift in Sources */,

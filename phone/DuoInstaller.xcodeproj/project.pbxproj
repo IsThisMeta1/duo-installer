@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		0481AF2A137D885DA4E3C67D /* Wire.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B27E686D8F4A0AF043CF123 /* Wire.swift */; };
+		257A1F081064F1D3F46F9D62 /* Cloud.swift in Sources */ = {isa = PBXBuildFile; fileRef = EFB5945E18F3AEF86B422A16 /* Cloud.swift */; };
 		2845600B1483E5DC7096D7ED /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 1862DC96512DAF8B4B8CD905 /* Assets.xcassets */; };
 		5567F63658E20E2846A0F42E /* IPA.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18DA6C79508B29633CA4FABB /* IPA.swift */; };
 		724D9A8E68C9EE559796B672 /* Drive.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB43817E567EFA4062FFAD96 /* Drive.swift */; };
@@ -25,6 +26,7 @@
 		CB43817E567EFA4062FFAD96 /* Drive.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Drive.swift; sourceTree = "<group>"; };
 		D68CC77933E6978EB70E8D09 /* phone.p12 */ = {isa = PBXFileReference; path = phone.p12; sourceTree = "<group>"; };
 		EF4BFAF60B2D393DC2392049 /* Server.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Server.swift; sourceTree = "<group>"; };
+		EFB5945E18F3AEF86B422A16 /* Cloud.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Cloud.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -33,6 +35,7 @@
 			children = (
 				BB06D50FBE56E28366E24729 /* App.swift */,
 				1862DC96512DAF8B4B8CD905 /* Assets.xcassets */,
+				EFB5945E18F3AEF86B422A16 /* Cloud.swift */,
 				CB43817E567EFA4062FFAD96 /* Drive.swift */,
 				B26FABD2F73371A10255EB32 /* local */,
 				FCF28EA75E1EF4D328742570 /* shared */,
@@ -140,6 +143,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				D310B1D97AC18C4CB37AD104 /* App.swift in Sources */,
+				257A1F081064F1D3F46F9D62 /* Cloud.swift in Sources */,
 				724D9A8E68C9EE559796B672 /* Drive.swift in Sources */,
 				5567F63658E20E2846A0F42E /* IPA.swift in Sources */,
 				ED82DA9BE0BCC7BF7561A943 /* Server.swift in Sources */,

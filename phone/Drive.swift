@@ -14,6 +14,10 @@ import UIKit
     @Published var speed = 0.0
     @Published var folderName: String?
     @Published var message: String?
+    @Published var cloudGames: [IPA] = []
+    @Published var cloudNote: String?
+    @Published var cloudScanning = false
+    private let access = CloudAccess(); private var known: [CloudFile: IPA] = [:]
     private let server = Server(port: Server.phonePort, host: "localhost", local: true)
     private var cert: SecCertificate?, identity: SecIdentity?, folder: URL?, began: Date?, hold = UIBackgroundTaskIdentifier.invalid
 
@@ -43,7 +47,7 @@ import UIKit
         scan()
     }
     func scan() {
-        guard let folder, !scanning else { return }
+        guard Show.on(Show.drive), let folder, !scanning else { return }
         scanning = true
         DispatchQueue.global(qos: .userInitiated).async {
             var found: [IPA] = [], bad: [String] = []
@@ -56,6 +60,32 @@ import UIKit
             Task { @MainActor in self.games = found; self.problems = bad; self.scanning = false }
         }
     }
+    /// The apps picked in Google Drive. Only their lists of contents and icons are read here.
+    func scanCloud(_ m: Model) {
+        guard Show.on(Show.cloud), !cloudScanning, active == nil else { return }
+        cloudScanning = true
+        access.renew = { [weak m] done in Task { @MainActor in guard let m else { return done(nil) }; m.cloud(fresh: true) { r in done(r?.cloud?.token) } } }
+        m.cloud(fresh: false) { r in
+            guard let r, let p = r.cloud else {
+                self.cloudScanning = false
+                self.cloudNote = r == nil ? "Open Duo Installer Helper on your Mac to see these." : r?.error ?? "To use Google Drive, click Connect in Duo Installer Helper on your Mac."
+                return
+            }
+            self.access.set(p.token); let known = self.known, access = self.access
+            DispatchQueue.global(qos: .userInitiated).async {
+                var found: [IPA] = [], bad: [String] = [], all = known
+                for f in p.files {
+                    do {
+                        var i = try known[f] ?? IPA(url: URL(string: "gdrive:\(f.id)")!, total: f.size) { try Fetch.now(f, access, $0, $1) }
+                        i.open = { CloudFeed(f, access, $0, $1) }; all[f] = i; found.append(i)
+                    } catch { bad.append("\(f.name): \(error.localizedDescription)") }
+                }
+                found.sort { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
+                let games = found, note = bad.isEmpty ? (found.isEmpty ? "No apps picked yet. Click Add Apps in the helper on your Mac." : nil) : bad.joined(separator: "\n"), keep = all
+                Task { @MainActor in self.cloudGames = games; self.cloudNote = note; self.known = keep; self.cloudScanning = false }
+            }
+        }
+    }
     func install(_ g: IPA, via m: Model) {
         check()
         guard trusted, let identity else { message = "Trust the certificate first."; return }
@@ -64,7 +94,7 @@ import UIKit
         guard m.free > need else { message = "Not enough space. To be safe, this needs about \(size(need)) free, and the phone has \(size(m.free))."; return }
         active = g.url; asking = true; sent = 0; total = g.fileSize; speed = 0; began = nil; logged = false
         UIApplication.shared.isIdleTimerDisabled = true
-        Server.log("drive install \(g.bundleID) \(g.version)")
+        Server.log("\(g.open == nil ? "drive" : "google") install \(g.bundleID) \(g.version)")
         server.ensure(identity: identity) { e in Task { @MainActor in
             if let e { return self.stop("This phone's server didn't start: \(e.localizedDescription)") }
             let token = self.server.offer(g)
@@ -88,6 +118,17 @@ import UIKit
     private func endHold() { if hold != .invalid { UIApplication.shared.endBackgroundTask(hold); hold = .invalid } }
 }
 
+struct CloudSection: View {
+    @ObservedObject var d: Drive
+    @ObservedObject var m: Model
+    var body: some View {
+        Section {
+            if d.cloudScanning && d.cloudGames.isEmpty { ProgressView() }
+            ForEach(d.cloudGames) { g in GameRow(d: d, m: m, g: g) }
+            if let n = d.cloudNote { Text(n).font(.footnote).foregroundStyle(.orange) }
+        } header: { Text("From Google Drive") } footer: { if !d.cloudGames.isEmpty { Text("Downloads over Wi-Fi, straight to this phone. Keep this app open until the app is sent, and the helper open on your Mac.") } }
+    }
+}
 struct DriveSection: View {
     @ObservedObject var d: Drive
     @ObservedObject var m: Model
@@ -100,13 +141,18 @@ struct DriveSection: View {
             } else {
                 Button(d.folderName.map { "Folder: \($0)" } ?? "Choose the folder on your drive", systemImage: "externaldrive") { picking = true }
                 if d.scanning && d.games.isEmpty { ProgressView() }
-                ForEach(d.games) { g in row(g) }
+                ForEach(d.games) { g in GameRow(d: d, m: m, g: g) }
                 ForEach(d.problems, id: \.self) { Text($0).font(.footnote).foregroundStyle(.orange) }
             }
         } header: { Text("From the drive in this phone") } footer: { if d.trusted { Text("Your Mac sends only a tiny info file. Keep this app open until the app is sent.") } }
             .alert("Duo Installer", isPresented: Binding(get: { d.message != nil }, set: { if !$0 { d.message = nil } })) { Button("OK") {} } message: { Text(d.message ?? "") }
     }
-    func row(_ g: IPA) -> some View {
+}
+struct GameRow: View {
+    @ObservedObject var d: Drive
+    @ObservedObject var m: Model
+    let g: IPA
+    var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack(spacing: 12) {
                 Group { if let x = g.icon, let i = UIImage(data: x) { Image(uiImage: i).resizable() } else { Image(systemName: "app.dashed").resizable().padding(10).foregroundStyle(.secondary) } }

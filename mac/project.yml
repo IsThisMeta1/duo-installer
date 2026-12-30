@@ -4,13 +4,13 @@ targets:
   DuoInstallerHelper:
     type: application
     platform: macOS
-    sources: [Assets.xcassets, Helper.swift, Progress.swift, ../shared, { path: ../local/mac.p12, buildPhase: resources, optional: true }, { path: ../local/host.txt, buildPhase: resources, optional: true }, { path: ../local/config.json, buildPhase: resources, optional: true }]
+    sources: [Assets.xcassets, Helper.swift, Progress.swift, Google.swift, ../shared, { path: ../local/mac.p12, buildPhase: resources, optional: true }, { path: ../local/host.txt, buildPhase: resources, optional: true }, { path: ../local/config.json, buildPhase: resources, optional: true }]
     info:
       path: Info.plist
       properties:
         CFBundleDisplayName: Duo Installer Helper
-        CFBundleShortVersionString: "1.0"
-        CFBundleVersion: "1"
+        CFBundleShortVersionString: "1.1"
+        CFBundleVersion: "2"
         NSLocalNetworkUsageDescription: Lets Duo Installer on your iPhone see your signed apps.
         NSBonjourServices: [_duoinstaller._tcp]
         NSRemovableVolumesUsageDescription: Reads your signed apps from a drive.

@@ -1,6 +1,7 @@
 import AppKit
 import Network
 import SwiftUI
+import UniformTypeIdentifiers
 
 func bytes(_ n: UInt64) -> String { ByteCountFormatter.string(fromByteCount: Int64(clamping: n), countStyle: .file) }
 /// Written by setup.sh, so nothing personal is in the source.
@@ -19,14 +20,18 @@ final class Helper: ObservableObject {
     @Published var pairing = false
     @Published var paired = UserDefaults.standard.bool(forKey: "paired")
     @Published var folders: [URL] = []
+    /// Off only stops offering these to the phone; folders, sign-in and picked apps are kept.
+    static let macGames = "offerMac", cloudGames = "offerCloud"
+    static func offers(_ k: String) -> Bool { UserDefaults.standard.object(forKey: k) as? Bool ?? true }
     private let q = DispatchQueue(label: "helper"), work = DispatchQueue(label: "install"), reading = DispatchQueue(label: "scan")
     private var listener: NWListener?, key = Data(), files: [String: URL] = [:], cache: [String: IPA] = [:]
     private let support = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Library/Application Support/Duo Installer Helper")
     private var lastJob: Job?, installed: [String: String]?, installedAt = Date.distantPast, activity: NSObjectProtocol?
+    private(set) lazy var google = Google(support)
     var mac: String { Host.current().localizedName ?? "Mac" }
 
     init() {
-        do { try loadKey(); try listen(); try serveWeb() } catch { status = "Couldn't start: \(error.localizedDescription)" }
+        do { try loadKey(); _ = google; try listen(); try serveWeb() } catch { status = "Couldn't start: \(error.localizedDescription)" }
         reading.async { _ = self.list() }
     }
     func log(_ t: String) {
@@ -70,13 +75,19 @@ final class Helper: ObservableObject {
     private func answer(_ a: Ask, _ done: @escaping (Reply) -> Void) {   // on q
         switch a.cmd {
         case "status": done(Reply(mac: mac, job: lastJob))
-        case "list": let j = lastJob; reading.async { let (g, n) = self.list(); done(Reply(mac: self.mac, games: g, notes: n, job: j)) }
+        case "list": let j = lastJob
+            guard Helper.offers(Helper.macGames) else { return done(Reply(mac: mac, games: [], notes: ["Turned off in Duo Installer Helper on your Mac."], job: j)) }
+            reading.async { let (g, n) = self.list(); done(Reply(mac: self.mac, games: g, notes: n, job: j)) }
         case "install":
+            guard Helper.offers(Helper.macGames) else { return done(Reply(error: "Apps on the Mac are turned off in the helper.")) }
             guard let id = a.id else { return done(Reply(error: "No game chosen")) }
             guard lastJob?.state != .installing else { return done(Reply(job: lastJob, error: "Another install is still running.")) }
             guard let u = files[id] else { return done(Reply(error: "That game isn't in the folder any more. Pull down to refresh.")) }
             set(Job(id: id, name: id, version: "", state: .installing, started: Date()))   // claims the slot
             work.async { self.install(id, u) { r in done(r) } }
+        case "cloud":
+            guard Helper.offers(Helper.cloudGames) else { return done(Reply(error: "Turned off in Duo Installer Helper on your Mac.")) }
+            google.list(fresh: a.id == "fresh") { p, e in done(Reply(error: e, cloud: p)) }
         case "offer":
             guard let o = a.offer, UUID(uuidString: o.token) != nil, o.name.count < 200, o.version.count < 50 else { return done(Reply(error: "Unknown request")) }
             guard let web else { return done(Reply(error: "The helper's certificate is missing.")) }
@@ -251,8 +262,20 @@ final class Delegate: NSObject, NSApplicationDelegate {
     @StateObject var h = Helper()
     var body: some Scene { Window("Duo Installer Helper", id: "main") { Panel(h: h).frame(minWidth: 460, minHeight: 420).onAppear { Delegate.busy = { h.job?.state == .installing } } } }
 }
+struct GoogleRow: View {
+    @ObservedObject var g: Google
+    @AppStorage(Helper.cloudGames) var on = true
+    var body: some View {
+        HStack {
+            Label(on ? "Google Drive: \(g.text)" : "Google Drive: off", systemImage: "cloud").font(.callout).foregroundStyle(on ? .primary : .secondary); Spacer()
+            Button(g.busy ? "Start Again" : g.connected ? "Add Apps…" : "Connect…") { if g.hasClient { g.pick() } else { g.chooseClient() } }.disabled(!on)
+            Toggle("Google Drive", isOn: $on).toggleStyle(.switch).labelsHidden()
+        }
+    }
+}
 struct Panel: View {
     @ObservedObject var h: Helper
+    @AppStorage(Helper.macGames) var macOn = true
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack { Text(h.status).font(.headline); Spacer(); Button(h.pairing ? "Pairing…" : h.paired ? "Pair Again" : "Pair My Phone") { h.pair() }.disabled(h.pairing) }
@@ -263,13 +286,18 @@ struct Panel: View {
                     if let m = j.message { Text(m).font(.caption).foregroundStyle(.secondary) }
                 }
             }
-            List(h.games) { g in
+            HStack {
+                Label(macOn ? "Apps on this Mac" : "Apps on this Mac: off", systemImage: "laptopcomputer").font(.callout).foregroundStyle(macOn ? .primary : .secondary); Spacer()
+                Toggle("Apps on this Mac", isOn: $macOn).toggleStyle(.switch).labelsHidden().disabled(h.job?.state == .installing)
+            }
+            List(macOn ? h.games : []) { g in
                 HStack {
                     if let d = g.icon, let i = NSImage(data: d) { Image(nsImage: i).resizable().frame(width: 32, height: 32).clipShape(RoundedRectangle(cornerRadius: 7)) }
                     VStack(alignment: .leading) { Text("\(g.name) \(g.version)"); Text(g.problem ?? (g.installed.map { "On your phone: \($0)" } ?? "Not on your phone")).font(.caption).foregroundStyle(.secondary) }
                     Spacer(); Text(ByteCountFormatter.string(fromByteCount: Int64(g.fileSize), countStyle: .file)).foregroundStyle(.secondary)
                 }
             }
+            GoogleRow(g: h.google)
             ForEach(h.notes, id: \.self) { Text($0).font(.caption).foregroundStyle(.orange) }
             HStack { Text(h.folders.map(\.path).joined(separator: "\n")).font(.caption).foregroundStyle(.secondary); Spacer(); Button("Choose Folder…") { h.chooseFolder() }; Button("Refresh") { h.refresh() } }
         }.padding()

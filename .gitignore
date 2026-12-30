@@ -1,6 +1,7 @@
 # Your certificates, keys, phone ID and builds. Never share these.
 local/
 *.p12
+client_secret*.json
 *.cer
 *.mobileconfig
 *.mobileprovision
