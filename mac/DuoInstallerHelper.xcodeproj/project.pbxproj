@@ -1,0 +1,337 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		3AC086BF44D618C8D511510D /* Wire.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1354B26F84B85BC23046C573 /* Wire.swift */; };
+		518A2829D77202CBF20E2355 /* Helper.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB6894560F5A2E9DEE90F039 /* Helper.swift */; };
+		823F087C7AF0655C5A5373DC /* mac.p12 in Resources */ = {isa = PBXBuildFile; fileRef = 7BAB60AEE4DB25150B7CC241 /* mac.p12 */; };
+		94A0CCFD5321633BF667ABF7 /* Server.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07B49416CACFE22265D7EDD2 /* Server.swift */; };
+		972138B4B09B5F1743A40B68 /* config.json in Resources */ = {isa = PBXBuildFile; fileRef = 3E200BA8801FE7CB37782F40 /* config.json */; };
+		A7D5B30028F3D5339F909484 /* IPA.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7B7DDEEA7BDBAF456FF24FE /* IPA.swift */; };
+		B0E1CB56EE035A3C2BE509E9 /* host.txt in Resources */ = {isa = PBXBuildFile; fileRef = DB18B0A97E29B24B5E6E3D37 /* host.txt */; };
+		C799ABB6C462E07EC79409BA /* Progress.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0220DBEBEB1E1F0341FD6010 /* Progress.swift */; };
+		E25315DDBBEED43863C15A6F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A353A377088F5CF5E6B3D0D8 /* Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		0220DBEBEB1E1F0341FD6010 /* Progress.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Progress.swift; sourceTree = "<group>"; };
+		07B49416CACFE22265D7EDD2 /* Server.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Server.swift; sourceTree = "<group>"; };
+		1354B26F84B85BC23046C573 /* Wire.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Wire.swift; sourceTree = "<group>"; };
+		257A5B9BDE9D3A4CA45D3F1A /* DuoInstallerHelper.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DuoInstallerHelper.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		3E200BA8801FE7CB37782F40 /* config.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = config.json; sourceTree = "<group>"; };
+		7BAB60AEE4DB25150B7CC241 /* mac.p12 */ = {isa = PBXFileReference; path = mac.p12; sourceTree = "<group>"; };
+		A353A377088F5CF5E6B3D0D8 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		C7B7DDEEA7BDBAF456FF24FE /* IPA.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IPA.swift; sourceTree = "<group>"; };
+		DB18B0A97E29B24B5E6E3D37 /* host.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = host.txt; sourceTree = "<group>"; };
+		FB6894560F5A2E9DEE90F039 /* Helper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Helper.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		3B44FFAF66F46ADB7FF90CA7 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				257A5B9BDE9D3A4CA45D3F1A /* DuoInstallerHelper.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		469A2E08AAF54D4C204CCCB9 = {
+			isa = PBXGroup;
+			children = (
+				A353A377088F5CF5E6B3D0D8 /* Assets.xcassets */,
+				FB6894560F5A2E9DEE90F039 /* Helper.swift */,
+				0220DBEBEB1E1F0341FD6010 /* Progress.swift */,
+				79562A9F7012B80C72537627 /* local */,
+				5F5A066F65C7AAC5869482A7 /* shared */,
+				3B44FFAF66F46ADB7FF90CA7 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		5F5A066F65C7AAC5869482A7 /* shared */ = {
+			isa = PBXGroup;
+			children = (
+				C7B7DDEEA7BDBAF456FF24FE /* IPA.swift */,
+				07B49416CACFE22265D7EDD2 /* Server.swift */,
+				1354B26F84B85BC23046C573 /* Wire.swift */,
+			);
+			name = shared;
+			path = ../shared;
+			sourceTree = "<group>";
+		};
+		79562A9F7012B80C72537627 /* local */ = {
+			isa = PBXGroup;
+			children = (
+				3E200BA8801FE7CB37782F40 /* config.json */,
+				DB18B0A97E29B24B5E6E3D37 /* host.txt */,
+				7BAB60AEE4DB25150B7CC241 /* mac.p12 */,
+			);
+			name = local;
+			path = ../local;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		EAE42FCF1AC93E321BA42EF3 /* DuoInstallerHelper */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 83B170F5F072A49A839DAA18 /* Build configuration list for PBXNativeTarget "DuoInstallerHelper" */;
+			buildPhases = (
+				24ECC6DC9BB8FE8113E75198 /* Sources */,
+				1217CB0C4E11A7F0B49AAB4F /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = DuoInstallerHelper;
+			packageProductDependencies = (
+			);
+			productName = DuoInstallerHelper;
+			productReference = 257A5B9BDE9D3A4CA45D3F1A /* DuoInstallerHelper.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A2D0FEE3C4A6775FC59AD06A /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = 4C15093DACE4EEDA5A090EF4 /* Build configuration list for PBXProject "DuoInstallerHelper" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 469A2E08AAF54D4C204CCCB9;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 3B44FFAF66F46ADB7FF90CA7 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				EAE42FCF1AC93E321BA42EF3 /* DuoInstallerHelper */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		1217CB0C4E11A7F0B49AAB4F /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E25315DDBBEED43863C15A6F /* Assets.xcassets in Resources */,
+				972138B4B09B5F1743A40B68 /* config.json in Resources */,
+				B0E1CB56EE035A3C2BE509E9 /* host.txt in Resources */,
+				823F087C7AF0655C5A5373DC /* mac.p12 in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		24ECC6DC9BB8FE8113E75198 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				518A2829D77202CBF20E2355 /* Helper.swift in Sources */,
+				A7D5B30028F3D5339F909484 /* IPA.swift in Sources */,
+				C799ABB6C462E07EC79409BA /* Progress.swift in Sources */,
+				94A0CCFD5321633BF667ABF7 /* Server.swift in Sources */,
+				3AC086BF44D618C8D511510D /* Wire.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		35C4FA251C0E21856707BDCB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = local.duoinstaller.helper;
+				PRODUCT_MODULE_NAME = DuoHelper;
+				PRODUCT_NAME = "Duo Installer Helper";
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		7CB59E24E85ED79FA97CEABA /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = local.duoinstaller.helper;
+				PRODUCT_MODULE_NAME = DuoHelper;
+				PRODUCT_NAME = "Duo Installer Helper";
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		88FF46AC36FF82F0F773C860 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		A3E20E8D16DB3B7A73F7C2EB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		4C15093DACE4EEDA5A090EF4 /* Build configuration list for PBXProject "DuoInstallerHelper" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				88FF46AC36FF82F0F773C860 /* Debug */,
+				A3E20E8D16DB3B7A73F7C2EB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		83B170F5F072A49A839DAA18 /* Build configuration list for PBXNativeTarget "DuoInstallerHelper" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				35C4FA251C0E21856707BDCB /* Debug */,
+				7CB59E24E85ED79FA97CEABA /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = A2D0FEE3C4A6775FC59AD06A /* Project object */;
+}

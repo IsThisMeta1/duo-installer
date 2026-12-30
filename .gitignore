@@ -1,0 +1,10 @@
+# Your certificates, keys, phone ID and builds. Never share these.
+local/
+*.p12
+*.cer
+*.mobileconfig
+*.mobileprovision
+*.ipa
+*.app/
+.DS_Store
+xcuserdata/

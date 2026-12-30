@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a59"/><stop offset=".45" stop-color="#e8437f"/><stop offset="1" stop-color="#6a2bb8"/></linearGradient>
+<linearGradient id="grip" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b3570"/><stop offset="1" stop-color="#1c1743"/></linearGradient>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b1470"/><stop offset="1" stop-color="#3b4df0"/></linearGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#5ff4ff" stop-opacity=".9"/><stop offset="1" stop-color="#5ff4ff" stop-opacity="0"/></radialGradient>
+<clipPath id="scr"><rect x="-248" y="-176" width="496" height="352" rx="30"/></clipPath>
+</defs>
+<rect width="1024" height="1024" fill="url(#bg)"/>
+<circle cx="512" cy="512" r="470" fill="#fff" opacity=".07"/><circle cx="512" cy="512" r="370" fill="#fff" opacity=".08"/>
+<g fill="#ffe08a"><circle cx="150" cy="190" r="13"/><circle cx="330" cy="112" r="8"/><circle cx="860" cy="800" r="13"/><circle cx="700" cy="905" r="8"/><circle cx="905" cy="640" r="7"/><circle cx="112" cy="400" r="7"/></g>
+<g fill="#fff"><path d="M236 250l9 25 25 9-25 9-9 25-9-25-25-9 25-9z"/><path d="M800 700l8 22 22 8-22 8-8 22-8-22-22-8 22-8z"/></g>
+<g transform="translate(540 556) rotate(-27)" opacity=".28"><rect x="-452" y="-150" width="904" height="330" rx="90" fill="#2a0b57"/><rect x="-280" y="-206" width="560" height="412" rx="54" fill="#2a0b57"/></g>
+<g transform="translate(512 512) rotate(-27) scale(.95)">
+ <!-- grips -->
+ <path d="M-262-172H-372Q-452-172-456-90L-462 92Q-462 178-386 178H-262Z" fill="url(#grip)"/>
+ <path d="M262-172H372Q452-172 456-90L462 92Q462 178 386 178H262Z" fill="url(#grip)"/>
+ <path d="M-300-160H-372Q-438-160-443-88L-446 0" fill="none" stroke="#6d64b8" stroke-width="9" stroke-linecap="round"/>
+ <path d="M300-160H372Q438-160 443-88L446 0" fill="none" stroke="#6d64b8" stroke-width="9" stroke-linecap="round"/>
+ <!-- left: stick, d-pad -->
+ <circle cx="-364" cy="-72" r="56" fill="#0f0b2b"/><circle cx="-364" cy="-76" r="40" fill="#4a4390"/><circle cx="-364" cy="-82" r="27" fill="#6b62bb"/>
+ <path d="M-381 34h34v31h31v34h-31v31h-34v-31h-31v-34h31z" fill="#0f0b2b"/><path d="M-377 32h26v35h35v24h-35v35h-26v-35h-35v-24h35z" fill="#6b62bb"/>
+ <!-- right: buttons, stick, glow -->
+ <circle cx="364" cy="-122" r="22" fill="#ffd34d"/><circle cx="364" cy="-38" r="22" fill="#4fe08a"/><circle cx="322" cy="-80" r="22" fill="#4db8ff"/><circle cx="406" cy="-80" r="22" fill="#ff5c6e"/>
+ <g fill="#fff" opacity=".45"><circle cx="358" cy="-129" r="7"/><circle cx="358" cy="-45" r="7"/><circle cx="316" cy="-87" r="7"/><circle cx="400" cy="-87" r="7"/></g>
+ <circle cx="342" cy="42" r="50" fill="#0f0b2b"/><circle cx="342" cy="38" r="36" fill="#4a4390"/><circle cx="342" cy="33" r="24" fill="#6b62bb"/>
+ <circle cx="404" cy="124" r="44" fill="#5ff4ff" opacity=".18"/><circle cx="404" cy="124" r="33" fill="#5ff4ff" opacity=".28"/><circle cx="404" cy="124" r="19" fill="#14103a" stroke="#5ff4ff" stroke-width="9"/>
+ <!-- phone -->
+ <rect x="-280" y="-206" width="560" height="412" rx="54" fill="#120d33"/><rect x="-274" y="-200" width="548" height="400" rx="49" fill="none" stroke="#544c9c" stroke-width="7"/>
+ <g clip-path="url(#scr)">
+  <rect x="-248" y="-176" width="496" height="352" fill="url(#sky)"/>
+  <!-- window onto space -->
+  <circle cx="30" cy="-46" r="150" fill="#4a7bff" opacity=".35"/><circle cx="30" cy="-46" r="104" fill="#63c8ff" opacity=".45"/>
+  <circle cx="52" cy="-58" r="56" fill="#ffb35c"/><path d="M52-114a56 56 0 0 1 0 112 74 74 0 0 0 0-112z" fill="#ff7f5e"/><ellipse cx="52" cy="-58" rx="92" ry="17" fill="none" stroke="#ffe9b0" stroke-width="9" transform="rotate(-16 52 -58)"/><path d="M-3-62a56 56 0 0 1 110-8L52-52z" fill="#ffb35c"/>
+  <g fill="#fff"><circle cx="-60" cy="-112" r="5"/><circle cx="-28" cy="-60" r="4"/><circle cx="142" cy="-120" r="5"/><circle cx="-78" cy="-36" r="4"/><circle cx="150" cy="-20" r="4"/></g>
+  <!-- cockpit frame -->
+  <path d="M-248-176H-88L-150 20-248 74Z" fill="#6a2be0"/><path d="M-248-176H-150L-196 10-248 40Z" fill="#8f45ff"/>
+  <path d="M248-176H150L196 26 248 74Z" fill="#6a2be0"/><path d="M248-176H200L224 14 248 34Z" fill="#8f45ff"/>
+  <path d="M-248-176H248V-146Q0-126-248-146Z" fill="#4a1cb0"/>
+  <!-- dashboard -->
+  <path d="M-248 60Q-120 8 0 14T248 60V176H-248Z" fill="#3a158f"/><path d="M-248 92Q-120 40 0 46T248 92V176H-248Z" fill="#260c69"/>
+  <g stroke-linecap="round" stroke-width="10" fill="none"><path d="M-120 82H-62" stroke="#5ff4ff"/><path d="M-120 106H-82" stroke="#ff5fa8"/><path d="M-30 74H36" stroke="#5ff4ff"/><path d="M-30 98H8" stroke="#ffd34d"/></g>
+  <!-- hologram -->
+  <circle cx="-176" cy="-28" r="72" fill="#5ff4ff" opacity=".18"/><circle cx="-176" cy="-28" r="54" fill="#5ff4ff" opacity=".2"/><path d="M-176-78l14 34 22 40h-72l22-40z" fill="#9dfbff"/><circle cx="-176" cy="-84" r="13" fill="#9dfbff"/><ellipse cx="-176" cy="14" rx="46" ry="10" fill="#5ff4ff"/>
+  <!-- blaster -->
+  <path d="M248 176H96L118 96 84 60 108 34 160 62 248 92Z" fill="#1a1150"/><path d="M108 34L160 62 248 92V112L150 84 92 52Z" fill="#7a5cff"/><rect x="142" y="98" width="62" height="42" rx="9" fill="#5ff4ff" transform="rotate(14 173 119)"/><path d="M158 112l28 7M155 124l18 5" stroke="#1a1150" stroke-width="7" stroke-linecap="round"/>
+  <path d="M-248-176H-60L-190 176H-248Z" fill="#fff" opacity=".09"/>
+ </g>
+</g>
+</svg>
